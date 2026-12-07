@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monitoria Acadêmica | UNI·CET Centro Universitário</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="nav-brand">
+            <svg class="unicet-logo-nav" viewBox="0 0 360 95" xmlns="http://www.w3.org/2000/svg">
+                <g fill="none" stroke="#1EE035" stroke-width="5" transform="translate(48, 47)">
+                    <ellipse rx="36" ry="14" transform="rotate(-32)" />
+                    <ellipse rx="36" ry="14" transform="rotate(32)" />
+                    <ellipse rx="15" ry="34" transform="rotate(0)" stroke-width="2.5" />
+                </g>
+                <text x="102" y="49" fill="#FFFFFF" font-family="'Segoe UI', Arial, sans-serif" font-weight="800" font-size="34" letter-spacing="2">UNI</text>
+                <polygon points="175,38 179,34 183,38 179,42" fill="#1EE035"/>
+                <text x="190" y="49" fill="#FFFFFF" font-family="'Segoe UI', Arial, sans-serif" font-weight="800" font-size="34" letter-spacing="2">CET</text>
+                <line x1="102" y1="58" x2="295" y2="58" stroke="#1EE035" stroke-width="1.5" opacity="0.6"/>
+                <text x="102" y="76" fill="#CCCCCC" font-family="'Segoe UI', Arial, sans-serif" font-weight="400" font-size="13.5" letter-spacing="2.2">CENTRO UNIVERSITÁRIO</text>
+            </svg>
+            <span class="badge-sistema">PORTAL DE MONITORIAS</span>
+        </div>
+
+        <nav class="nav-links">
+            <a href="#secao-cadastro" class="nav-link">Fazer Cadastro</a>
+            <a href="#secao-registros" class="nav-link">Ver Cadastros</a>
+            <a href="#secao-cadastro" class="btn-nav-cta">PARTICIPAR AGORA</a>
+        </nav>
+    </header>
+
+    <section class="hero-section">
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <span class="pill-green">SEMESTRE 2026.2 • INSCRIÇÕES ABERTAS</span>
+                <h1>Dê um <span class="text-green">upgrade</span> nos seus estudos com a Monitoria <span class="text-green">UNI·CET</span></h1>
+                <p>Plataforma aberta para conectar estudantes e monitores do Centro Universitário. Cadastre-se em segundos como <strong>Monitor</strong> para ofertar horários ou como <strong>Aluno</strong> para garantir sua vaga.</p>
+                
+                <div class="hero-actions">
+                    <a href="#secao-cadastro" class="btn-primary">
+                        <span>CADASTRAR AGORA</span>
+                        <i data-lucide="arrow-down-right"></i>
+                    </a>
+                    <a href="#secao-registros" class="btn-outline">
+                        <i data-lucide="layers"></i> Explorar Mural
+                    </a>
+                </div>
+            </div>
+
+            <div class="hero-cards-preview">
+                <div class="stat-card">
+                    <i data-lucide="award" class="icon-green"></i>
+                    <strong id="count-monitores">0</strong>
+                    <span>Monitorias Ofertadas</span>
+                </div>
+                <div class="stat-card">
+                    <i data-lucide="users" class="icon-green"></i>
+                    <strong id="count-alunos">0</strong>
+                    <span>Alunos Cadastrados</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="secao-cadastro" class="section-cadastro">
+        <div class="container">
+            <div class="section-title">
+                <span class="subtitle-tag">ACESSO RÁPIDO SEM LOGIN</span>
+                <h2>Selecione seu perfil e faça seu cadastro</h2>
+                <p>Digite seu nome, escolha o perfil e clique no botão verde para publicar imediatamente.</p>
+            </div>
+
+            <div class="cadastro-box">
+                <div class="role-selector">
+                    <button type="button" class="role-option active" data-role="aluno">
+                        <i data-lucide="graduation-cap"></i>
+                        <div>
+                            <strong>Sou Aluno</strong>
+                            <span>Quero buscar apoio ou agendar monitoria</span>
+                        </div>
+                    </button>
+                    <button type="button" class="role-option" data-role="monitor">
+                        <i data-lucide="book-open-check"></i>
+                        <div>
+                            <strong>Sou Monitor</strong>
+                            <span>Quero ofertar horários de atendimento</span>
+                        </div>
+                    </button>
+                </div>
+
+                <form id="form-cadastro">
+                    <input type="hidden" id="tipo-perfil" value="aluno">
+
+                    <div class="form-grid">
+                        <div class="input-group">
+                            <label for="nome">Seu Nome Completo *</label>
+                            <input type="text" id="nome" placeholder="Digite seu nome e aperte Enter..." required>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="curso">Curso</label>
+                            <select id="curso">
+                                <option value="Sistemas para Internet">Sistemas para Internet</option>
+                                <option value="Direito">Direito</option>
+                                <option value="Enfermagem">Enfermagem</option>
+                                <option value="Administração">Administração</option>
+                                <option value="Engenharia Civil">Engenharia Civil</option>
+                                <option value="Fisioterapia">Fisioterapia</option>
+                            </select>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="disciplina">Disciplina (Opcional)</label>
+                            <input type="text" id="disciplina" placeholder="Ex: Algoritmos / Engenharia de Requisitos">
+                        </div>
+
+                        <div class="input-group">
+                            <label for="horario">Dia e Horário (Opcional)</label>
+                            <input type="text" id="horario" placeholder="Ex: Segunda e Quarta • 16:30 às 18:00">
+                        </div>
+                    </div>
+
+                    <div id="campos-monitor" class="form-grid hidden" style="margin-top: 16px;">
+                        <div class="input-group">
+                            <label for="local">Sala / Laboratório ou Link</label>
+                            <input type="text" id="local" placeholder="Ex: Lab. Informática 02 ou Link Teams">
+                        </div>
+                        <div class="input-group">
+                            <label for="vagas">Quantidade de Vagas</label>
+                            <input type="number" id="vagas" min="1" max="40" value="8">
+                        </div>
+                    </div>
+
+                    <div class="input-group" style="margin-top: 16px;">
+                        <label id="label-observacao" for="observacao">Observação ou Assunto (Opcional)</label>
+                        <input type="text" id="observacao" placeholder="Ex: Revisão para prova, dúvidas gerais...">
+                    </div>
+
+                    <button type="submit" id="btn-realizar-cadastro" class="btn-primary btn-submit">
+                        <i data-lucide="check-circle"></i>
+                        <span id="texto-botao-submit">REALIZAR CADASTRO COMO ALUNO</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <section id="secao-registros" class="section-registros">
+        <div class="container">
+            <div class="registros-header">
+                <div>
+                    <span class="subtitle-tag">MURAL EM TEMPO REAL</span>
+                    <h2>Cadastros Realizados</h2>
+                </div>
+
+                <div class="tabs-bar">
+                    <button class="tab-btn active" data-filter="todos">
+                        Todos (<span id="badge-todos">0</span>)
+                    </button>
+                    <button class="tab-btn" data-filter="monitor">
+                        Monitores Ofertando (<span id="badge-monitores">0</span>)
+                    </button>
+                    <button class="tab-btn" data-filter="aluno">
+                        Alunos Inscritos (<span id="badge-alunos">0</span>)
+                    </button>
+                </div>
+            </div>
+
+            <div id="mural-cadastros" class="cards-grid"></div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container footer-content">
+            <p><strong>UNI·CET Centro Universitário</strong> • Sistema de Monitoria Acadêmica</p>
+            <span>Desenvolvido com a identidade visual oficial UNI·CET</span>
+        </div>
+    </footer>
+
+    <div id="toast" class="toast hidden"></div>
+
+    <script src="monitoria.js"></script>
+</body>
+</html>
